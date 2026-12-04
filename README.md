@@ -13,11 +13,17 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[dev]'
 python -m pytest -q
-python examples/demo.py
-veritas-verify demo-ledger.jsonl
+checkout="$PWD"
+(
+  demo_dir="$(mktemp -d)"
+  trap 'rm -rf -- "$demo_dir"' EXIT
+  cd "$demo_dir"
+  "$checkout/.venv/bin/python" "$checkout/examples/demo.py"
+  "$checkout/.venv/bin/veritas-verify" demo-ledger.jsonl
+)
 ```
 
-The demo writes two synthetic observations and verifies the persisted chain. It requires no credentials or external service. **AI agent?** Read [AGENTS.md](AGENTS.md).
+The demo writes two synthetic observations, verifies the persisted chain and removes the temporary demo output. It requires no credentials or external service. **AI agent?** Read [AGENTS.md](AGENTS.md).
 
 ## What it does
 
