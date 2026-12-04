@@ -18,8 +18,8 @@ from veritas.openshell_witness import (
 
 
 SHA = 'a' * 64
-PATH = '/sandbox/valo-broker-proof.json'
-TARGET = 'openshell://acer/valo-effect-qual/sandbox/valo-broker-proof.json'
+PATH = '/sandbox/fixture-proof.json'
+TARGET = 'openshell://fixture-worker-a/fixture-workspace/sandbox/fixture-proof.json'
 
 
 def fixture(tmp_path, *, returned_sha=SHA, code=0, bad_stdout=None):
@@ -31,8 +31,8 @@ def fixture(tmp_path, *, returned_sha=SHA, code=0, bad_stdout=None):
         calls.append((cmd,kwargs))
         return subprocess.CompletedProcess(cmd,code,bad_stdout if bad_stdout is not None else returned_sha+'  '+PATH+'\n','')
     witness=OpenShellReadbackWitness(
-        witness_id='witness:mac:openshell',expected_target=TARGET,proof_path=PATH,
-        ssh_user_host='njaal@100.86.23.35',ssh_private_key=str(sshkey),
+        witness_id='witness:fixture-worker-b:openshell',expected_target=TARGET,proof_path=PATH,
+        ssh_user_host='fixture-user@192.0.2.10',ssh_private_key=str(sshkey),
         signing_key=signer,requester_public_key=requester.public_key(),
         sequence_file=str(tmp_path/'sequence'),runner=runner,clock=lambda:1000.0,
     )
@@ -40,7 +40,7 @@ def fixture(tmp_path, *, returned_sha=SHA, code=0, bad_stdout=None):
          'expected_sha256':SHA,'issued_at':1000.0}
     def env(request=req):return {'request':request,'signature':requester.sign(canonical(request)).hex()}
     kwargs=dict(public_key=signer.public_key(),action_ref='action:1',permit_ref='permit:1',
-                target=TARGET,expected_sha256=SHA,witness_id='witness:mac:openshell')
+                target=TARGET,expected_sha256=SHA,witness_id='witness:fixture-worker-b:openshell')
     return witness,req,env,calls,kwargs
 
 

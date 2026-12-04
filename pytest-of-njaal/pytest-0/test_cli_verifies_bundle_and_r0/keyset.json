@@ -1,1 +1,0 @@
-{"schema": "veritas.keyset.v1", "issuer": "example-issuer", "keys": [{"key_id": "k1", "algorithm": "Ed25519", "public_key": "wg9lY7jSs9DQavpW4UwtTo8H_r1GChQ5rxAjPziycMU", "not_before": "2026-10-14T12:00:00Z", "not_after": null}]}

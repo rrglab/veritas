@@ -4,3 +4,7 @@ __pycache__/
 *.egg-info/
 *.pyc
 demo-ledger.jsonl
+
+# Local pytest working directories
+/pytest-of-*/
+/pytest-current
