@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritas"
+version = "0.2.0"
+description = "Portable receipt, attestation and verification layer for governed actions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Njål Gaute Solland"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Typing :: Typed",
+]
+
+dependencies = ["jsoncanon>=0.2.3", "cryptography>=41.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4", "mypy>=1.8"]
+
+[project.scripts]
+veritas-verify = "veritas.cli:main"
+veritas-witness = "veritas.witness:main"
+veritas-openshell-witness = "veritas.openshell_witness:main"
+
+[project.urls]
+Source = "https://github.com/rrglab/veritas"
+Documentation = "https://github.com/rrglab/veritas/blob/main/README.md"
+Security = "https://github.com/rrglab/veritas/blob/main/SECURITY.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
